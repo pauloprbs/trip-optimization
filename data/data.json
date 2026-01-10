@@ -1,0 +1,18 @@
+{
+  "voos": [
+    {"origem": "GYN", "destino": "ATL", "data": "2026-07-08", "preco": 1200, "duracao_h": 10},
+    {"origem": "ATL", "destino": "MSY", "data": "2026-07-11", "preco": 500, "duracao_h": 2}
+  ],
+  "carros": [
+    {"origem": "ATL", "destino": "MSY", "distancia_km": 750, "custo_total": 150, "duracao_h": 8, "data": "2026-07-11"}
+  ],
+  "hoteis": [
+    {"cidade": "ATL", "data": "2026-07-08", "preco_noite": 200},
+    {"cidade": "ATL", "data": "2026-07-09", "preco_noite": 200},
+    {"cidade": "ATL", "data": "2026-07-10", "preco_noite": 250},
+    {"cidade": "MSY", "data": "2026-07-11", "preco_noite": 150}
+  ],
+  "eventos_fixos": [
+    {"cidade": "ATL", "data": "2026-07-10", "descricao": "Jogo da Copa"}
+  ]
+}

@@ -1,0 +1,8 @@
+services:
+  trip-optimizer:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data  # Mantém o seu database.json persistente fora do Docker
+    shm_size: '2gb'       # Necessário para o Chrome não travar dentro do container

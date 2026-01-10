@@ -1,0 +1,144 @@
+{
+  "voos": [
+    {
+      "origem": "GYN",
+      "destino": "GRU",
+      "data": "2026-07-07",
+      "preco": 350,
+      "duracao_h": 1.5
+    },
+    {
+      "origem": "GRU",
+      "destino": "ATL",
+      "data": "2026-07-08",
+      "preco": 4200,
+      "duracao_h": 10
+    },
+    {
+      "origem": "ATL",
+      "destino": "MSY",
+      "data": "2026-07-15",
+      "preco": 600,
+      "duracao_h": 2
+    },
+    {
+      "origem": "GYN",
+      "destino": "ATL",
+      "data": "2026-07-08",
+      "preco": 4848,
+      "duracao_h": 10
+    },
+    {
+      "origem": "GYN",
+      "destino": "GRU",
+      "data": "2026-07-07",
+      "preco": 303,
+      "duracao_h": 10
+    },
+    {
+      "origem": "GYN",
+      "destino": "BSB",
+      "data": "2026-07-07",
+      "preco": 538,
+      "duracao_h": 10
+    },
+    {
+      "origem": "GRU",
+      "destino": "ATL",
+      "data": "2026-07-08",
+      "preco": 3968,
+      "duracao_h": 10
+    },
+    {
+      "origem": "BSB",
+      "destino": "ATL",
+      "data": "2026-07-08",
+      "preco": 2878,
+      "duracao_h": 10
+    },
+    {
+      "origem": "ATL",
+      "destino": "MSY",
+      "data": "2026-07-15",
+      "preco": 634,
+      "duracao_h": 10
+    }
+  ],
+  "carros": [
+    {
+      "origem": "ATL",
+      "destino": "MSY",
+      "data": "2026-07-15",
+      "distancia_km": 750,
+      "custo_total": 250,
+      "duracao_h": 8
+    },
+    {
+      "origem": "GYN",
+      "destino": "BSB",
+      "data": "2026-07-07",
+      "distancia_km": 209,
+      "custo_total": 80,
+      "duracao_h": 3
+    }
+  ],
+  "hoteis": [
+    {
+      "cidade": "ATL",
+      "data": "2026-07-08",
+      "preco_noite": 200
+    },
+    {
+      "cidade": "ATL",
+      "data": "2026-07-09",
+      "preco_noite": 200
+    },
+    {
+      "cidade": "ATL",
+      "data": "2026-07-10",
+      "preco_noite": 200
+    },
+    {
+      "cidade": "ATL",
+      "data": "2026-07-11",
+      "preco_noite": 200
+    },
+    {
+      "cidade": "ATL",
+      "data": "2026-07-12",
+      "preco_noite": 250
+    },
+    {
+      "cidade": "ATL",
+      "data": "2026-07-13",
+      "preco_noite": 250
+    },
+    {
+      "cidade": "MSY",
+      "data": "2026-07-15",
+      "preco_noite": 180
+    },
+    {
+      "cidade": "MSY",
+      "data": "2026-07-16",
+      "preco_noite": 180
+    },
+    {
+      "cidade": "MSY",
+      "data": "2026-07-17",
+      "preco_noite": 220
+    }
+  ],
+  "eventos_fixos": [
+    {
+      "cidade": "ATL",
+      "data": "2026-07-14",
+      "descricao": "Jogo da Copa - Atlanta"
+    },
+    {
+      "cidade": "MSY",
+      "data": "2026-07-18",
+      "descricao": "Jogo da Copa - New Orleans"
+    }
+  ]
+}
