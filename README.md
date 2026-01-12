@@ -1,50 +1,59 @@
-# ⚽ World Cup 2026 Trip Optimizer
+# ⚽ World Cup 2026 Trip Optimizer: Prova de Conceito Logística
 
-Sistema inteligente de planejamento logístico e otimização multimodal para torcedores da Copa do Mundo de 2026. O projeto utiliza **Programação Linear Inteira Mista (MILP)** para definir a rota mais eficiente entre cidades-sede, equilibrando custos financeiros e tempo de viagem.
+**Alunos:** Carlos Cabral, Eduardo Martins e Paulo Renato Baliza Silva
+
+Este projeto apresenta uma solução tecnológica para o planejamento de itinerários multimodais durante a Copa do Mundo de 2026. A implementação integra técnicas de **Web Scraping**, **Persistência de Dados** e **Programação Linear Inteira Mista (MILP)**, culminando em uma Prova de Conceito (PoC) conteinerizada.
 
 ![Interface do Sistema](figs/ui.png)
 
-## 🎯 Proposta do Projeto
-O sistema resolve o problema de encontrar a melhor rota entre eventos com datas fixas (jogos), permitindo que o usuário personalize sua prioridade: maior economia financeira ou maior conforto (menor tempo de deslocamento).
+## 1. Modelagem Matemática (MILP)
+A engine de otimização foi modelada como um problema de minimização multiobjetivo.
 
-## 🚀 Principais Funcionalidades
+### 1.1 Função Objetivo
+Minimizamos o **Score Z**, definido pela ponderação entre custos financeiros e tempo total de trânsito:
+$$\min Z = \alpha \cdot (C_{transporte} + C_{hospedagem}) + \beta \cdot (T_{transito})$$
+Onde:
+* $\alpha$: Peso atribuído à economia financeira.
+* $\beta$: Peso atribuído à eficiência temporal (conforto).
 
-### 🔍 Coleta Inteligente de Dados
-Integração com um **Crawler automático** (Selenium) que captura preços e durações de voos reais diretamente da web. O sistema gerencia essas informações em um cache local (JSON), garantindo performance e disponibilidade mesmo sem consultas repetitivas à rede.
+### 1.2 Restrições Estruturais
+* **Continuidade de Fluxo:** Garante que, para cada cidade intermediária visitada, o número de trechos de entrada seja igual ao de saída (conservação de fluxo).
+* **Janelas de Tempo (Eventos):** Define que a data de chegada ao destino ($D_{chegada}$) deve ser estritamente menor ou igual à data do evento ($D_{evento}$), garantindo a presença nos jogos.
+* **Multimodalidade:** O solver avalia simultaneamente arcos de rede representados por voos comerciais e deslocamentos terrestres (carro), selecionando a combinação de menor custo global.
 
-### 📅 Garantia de Itinerário
-O modelo matemático assegura que todos os trechos selecionados respeitem o cronograma dos jogos. O sistema invalida automaticamente rotas que não permitam ao torcedor chegar ao destino antes do início do evento cadastrado.
+## 2. Implementação do Crawler
+A captura de dados de mercado é realizada por um motor de busca automatizado:
 
-### ⚖️ Otimização Multiobjetivo
-Através de um motor de cálculo avançado, o sistema avalia milhares de combinações para minimizar o "Score Z" da viagem. Isso significa encontrar o ponto de equilíbrio ideal entre o custo das passagens, diárias de hotéis e o desgaste físico do passageiro.
+* **Tecnologia:** Selenium WebDriver com execução em modo *headless*.
+* **Dinâmica de Coleta:** O crawler simula navegação humana em agregadores de passagens para extrair preços e durações reais.
+* **Robustez:** Implementação de seletores CSS resilientes e estratégias de espera implícita para lidar com o carregamento assíncrono de dados das companhias aéreas.
 
-### 🏗️ Arquitetura Moderna e Portátil
-O projeto foi construído de forma modular, separando a interface visual da lógica de negócio e do motor de busca. Além disso, é totalmente distribuído via **Docker**, garantindo que o ambiente (incluindo o navegador para o crawler) funcione de forma idêntica em qualquer computador.
+## 3. Arquitetura de Software e Persistência
+Seguindo princípios de modularidade, a implementação foi dividida em camadas:
 
-## 🧠 Inteligência de Decisão (O Caso dos Hubs)
-O coração do sistema é o solver **CBC (Coin-or branch-and-cut)**. Durante os testes práticos, o otimizador demonstrou inteligência logística ao identificar que:
-* Para sair de **Goiânia (GYN)**, o uso de transporte terrestre até o hub de **Brasília (BSB)**, seguido de voo internacional, gerou uma economia de **$1.592,00** em comparação à rota tradicional via São Paulo (GRU).
-* O sistema é capaz de decidir entre diferentes modais (Carro vs. Avião) baseado na distância e no tempo de trânsito configurado.
+* **Data Manager (Controlador):** Atua como um *middleware* que gerencia o fluxo entre a interface e o motor de dados.
+* **Cache Inteligente:** Implementação de persistência em JSON que funciona como uma base de dados local. Antes de acionar o crawler (processo oneroso), o sistema verifica se há registros históricos válidos para a rota solicitada, otimizando o tempo de resposta.
+* **Interface (Frontend):** Desenvolvida em Streamlit, permitindo manipulação dinâmica de parâmetros de otimização em tempo real.
 
-## 🐳 Como Executar via Docker
 
-Para rodar o projeto sem configurações manuais de dependências ou drivers:
 
+## 4. Prova de Conceito e Resultados
+A viabilidade do modelo foi testada através de um cenário complexo envolvendo hubs regionais e internacionais.
+
+* **Inteligência de Rede:** O sistema demonstrou eficiência ao sugerir o uso de transporte terrestre entre Goiânia e o hub internacional de Brasília, resultando em uma redução de custo superior a **30%** em comparação com voos de conexão domésticos tradicionais.
+* **Escalabilidade:** Através do **Docker**, a solução garante que a pilha tecnológica (Python, Solver CBC e Google Chrome) seja isolada e replicável em qualquer infraestrutura.
+
+## 5. Como Executar via Docker
 1.  Certifique-se de que a porta `8501` está livre.
-2.  No terminal, na raiz do projeto, execute:
+2.  Execute o comando na raiz do projeto:
     ```bash
     docker-compose up --build
     ```
-3.  Acesse: `http://localhost:8501`
+3.  Acesse `http://localhost:8501`.
 
-## 📂 Organização do Repositório
-```text
-.
-├── crawler/         # Automação de coleta de dados (Scraping)
-├── data/            # Persistência de dados e cache (JSON)
-├── figs/            # Documentação visual (Imagens)
-├── optimization/    # Modelagem matemática e lógica do Solver
-├── ui/              # Interface visual em Streamlit
-├── data_manager.py  # Orquestrador central do fluxo de dados
-├── Dockerfile       # Configuração do ambiente isolado
-└── docker-compose.yml
+## 6. Estrutura do Repositório
+* `/crawler`: Lógica de extração de dados web.
+* `/optimization`: Modelagem PuLP e lógica do solver MILP.
+* `/data`: Base de dados JSON persistente.
+* `/ui`: Código da interface Streamlit.
+* `data_manager.py`: Orquestrador central da Prova de Conceito.
